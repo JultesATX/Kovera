@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">iPodAuto</string>
+    <string name="bluetooth_listener_label">iPodAuto Bluetooth Media Listener</string>
+</resources>

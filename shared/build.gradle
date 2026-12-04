@@ -1,0 +1,25 @@
+plugins {
+    id 'com.android.library'
+}
+android {
+    namespace 'com.jultesatx.ipodauto.shared'
+    compileSdk 37
+
+    defaultConfig {
+        minSdk 28
+        targetSdk 37
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+dependencies {
+    implementation libs.androidx.media
+
+    def media3_version = "1.5.1"
+    api "androidx.media3:media3-exoplayer:${media3_version}"
+    api "androidx.media3:media3-session:${media3_version}"
+}
