@@ -89,12 +89,16 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             IPodAutoTheme {
+                val appContext = applicationContext
                 val systemDefaultLang = if (Locale.getDefault().language == "es") AppLanguage.SPANISH else AppLanguage.ENGLISH
                 var language by rememberSaveable { mutableStateOf(systemDefaultLang) }
                 var isDarkTheme by rememberSaveable { mutableStateOf(false) }
                 var customDeviceName by rememberSaveable { mutableStateOf("iPod") }
                 var batteryDisplayMode by rememberSaveable { mutableStateOf(BatteryDisplayMode.ICON) }
                 var selectedIconStyle by rememberSaveable { mutableStateOf(AppIconStyle.MODERN) }
+                var materialStyle by remember { mutableStateOf(PreferencesManager.getMaterialStyle(appContext)) }
+                var visualScheme by remember { mutableStateOf(PreferencesManager.getVisualScheme(appContext)) }
+                var glassTint by remember { mutableStateOf(PreferencesManager.getGlassTint(appContext)) }
 
                 val screenHistorySaver = listSaver<SnapshotStateList<IPodScreen>, String>(
                     save = { list -> list.toList().map { it.name } },
@@ -345,6 +349,9 @@ class MainActivity : ComponentActivity() {
                                     customDeviceName = customDeviceName,
                                     batteryLevelPercent = batteryLevelPercent,
                                     batteryDisplayMode = batteryDisplayMode,
+                                    materialStyle = materialStyle,
+                                    visualScheme = visualScheme,
+                                    glassTint = glassTint,
                                     onNavigateToMusicMenu = { navigateTo(IPodScreen.MUSIC_MENU) },
                                     onNavigateToSettings = { navigateTo(IPodScreen.SETTINGS) },
                                     onNavigateToNowPlaying = { navigateTo(IPodScreen.NOW_PLAYING) }
@@ -359,6 +366,9 @@ class MainActivity : ComponentActivity() {
                                     language = language,
                                     batteryLevelPercent = batteryLevelPercent,
                                     batteryDisplayMode = batteryDisplayMode,
+                                    materialStyle = materialStyle,
+                                    visualScheme = visualScheme,
+                                    glassTint = glassTint,
                                     onNavigateToCoverFlow = { navigateTo(IPodScreen.COVER_FLOW) },
                                     onNavigateToSongs = { navigateTo(IPodScreen.SONGS_LIST) },
                                     onNavigateToBluetooth = { navigateTo(IPodScreen.BLUETOOTH) },
@@ -383,6 +393,9 @@ class MainActivity : ComponentActivity() {
                                     batteryLevelPercent = batteryLevelPercent,
                                     batteryDisplayMode = batteryDisplayMode,
                                     hasPermission = hasPermission,
+                                    materialStyle = materialStyle,
+                                    visualScheme = visualScheme,
+                                    glassTint = glassTint,
                                     onRequestPermission = { permissionLauncher.launch(audioPermission) },
                                     onPlayAlbum = { album, initialIndex ->
                                         playTrackList(album.tracks, initialIndex)
@@ -398,6 +411,9 @@ class MainActivity : ComponentActivity() {
                                     language = language,
                                     batteryLevelPercent = batteryLevelPercent,
                                     batteryDisplayMode = batteryDisplayMode,
+                                    materialStyle = materialStyle,
+                                    visualScheme = visualScheme,
+                                    glassTint = glassTint,
                                     onPlayTrack = { index ->
                                         playTrackList(tracks, index)
                                         navigateTo(IPodScreen.NOW_PLAYING)
@@ -411,6 +427,9 @@ class MainActivity : ComponentActivity() {
                                     language = language,
                                     batteryLevelPercent = batteryLevelPercent,
                                     batteryDisplayMode = batteryDisplayMode,
+                                    materialStyle = materialStyle,
+                                    visualScheme = visualScheme,
+                                    glassTint = glassTint,
                                     onBackToMenu = { navigateBack() }
                                 )
                             }
@@ -428,6 +447,10 @@ class MainActivity : ComponentActivity() {
                                     batteryDisplayMode = batteryDisplayMode,
                                     positionMs = positionMs,
                                     durationMs = durationMs,
+                                    queueTracks = currentQueueTracks,
+                                    materialStyle = materialStyle,
+                                    visualScheme = visualScheme,
+                                    glassTint = glassTint,
                                     onPlayPause = {
                                         mediaController?.let { controller ->
                                             if (controller.isPlaying) controller.pause() else controller.play()
@@ -443,6 +466,9 @@ class MainActivity : ComponentActivity() {
                                         }
                                     },
                                     onSeek = { pos -> mediaController?.seekTo(pos) },
+                                    onSelectQueueTrack = { index ->
+                                        playTrackList(currentQueueTracks, index)
+                                    },
                                     onBackToCoverFlow = { navigateBack() }
                                 )
                             }
@@ -454,7 +480,22 @@ class MainActivity : ComponentActivity() {
                                     batteryLevelPercent = batteryLevelPercent,
                                     batteryDisplayMode = batteryDisplayMode,
                                     selectedIconStyle = selectedIconStyle,
+                                    materialStyle = materialStyle,
+                                    visualScheme = visualScheme,
+                                    glassTint = glassTint,
                                     onSelectIconStyle = { selectedIconStyle = it },
+                                    onSelectMaterialStyle = {
+                                        materialStyle = it
+                                        PreferencesManager.saveMaterialStyle(appContext, it)
+                                    },
+                                    onSelectVisualScheme = {
+                                        visualScheme = it
+                                        PreferencesManager.saveVisualScheme(appContext, it)
+                                    },
+                                    onSelectGlassTint = {
+                                        glassTint = it
+                                        PreferencesManager.saveGlassTint(appContext, it)
+                                    },
                                     onToggleTheme = { isDarkTheme = it },
                                     onToggleLanguage = { language = it },
                                     onUpdateDeviceName = { customDeviceName = it },

@@ -35,9 +35,14 @@ fun SongsListScreen(
     language: AppLanguage,
     batteryLevelPercent: Int,
     batteryDisplayMode: BatteryDisplayMode,
+    materialStyle: AppMaterialStyle = AppMaterialStyle.CLASSIC,
+    visualScheme: AppVisualScheme = AppVisualScheme.CLASSIC,
+    glassTint: Float = 0.25f,
     onPlayTrack: (trackIndex: Int) -> Unit,
     onBackToMenu: () -> Unit,
 ) {
+    val activeAccent = if (visualScheme == AppVisualScheme.MODERN) AppleMusicAccent else Color(0xFF007AFF)
+
     val bgColor = if (isDarkTheme) Color(0xFF0D0D0D) else Color(0xFFF2F4F7)
     val rowBgColor = if (isDarkTheme) Color(0xFF141414) else Color.White
     val textColor = if (isDarkTheme) Color.White else Color(0xFF111111)
@@ -60,13 +65,20 @@ fun SongsListScreen(
         Column(
             modifier = Modifier.fillMaxSize()
         ) {
-            // Header Bar (Centered Title)
+            // Header Bar
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(44.dp)
-                    .background(Brush.verticalGradient(colors = headerGradient))
-                    .border(0.5.dp, headerBorder)
+                    .then(
+                        if (materialStyle == AppMaterialStyle.LIQUID_GLASS) {
+                            Modifier.liquidGlass(tintAmount = glassTint, isDarkTheme = isDarkTheme, materialStyle = materialStyle)
+                        } else {
+                            Modifier
+                                .background(Brush.verticalGradient(colors = headerGradient))
+                                .border(0.5.dp, headerBorder)
+                        }
+                    )
                     .padding(horizontal = 12.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -74,7 +86,7 @@ fun SongsListScreen(
                     text = if (language == AppLanguage.SPANISH) "Álbumes" else "Albums",
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
-                    color = if (isDarkTheme) Color.White else Color(0xFF222222)
+                    color = if (visualScheme == AppVisualScheme.MODERN) activeAccent else (if (isDarkTheme) Color.White else Color(0xFF222222))
                 )
 
                 Row(
@@ -89,13 +101,13 @@ fun SongsListScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Menu",
-                            tint = if (isDarkTheme) Color.White else Color(0xFF333333),
+                            tint = if (visualScheme == AppVisualScheme.MODERN) activeAccent else (if (isDarkTheme) Color.White else Color(0xFF333333)),
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = "Menu",
-                            color = if (isDarkTheme) Color.White else Color(0xFF333333),
+                            color = if (visualScheme == AppVisualScheme.MODERN) activeAccent else (if (isDarkTheme) Color.White else Color(0xFF333333)),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold
                         )

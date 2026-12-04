@@ -58,6 +58,9 @@ fun CoverFlowScreen(
     batteryLevelPercent: Int,
     batteryDisplayMode: BatteryDisplayMode,
     hasPermission: Boolean,
+    materialStyle: AppMaterialStyle = AppMaterialStyle.CLASSIC,
+    visualScheme: AppVisualScheme = AppVisualScheme.CLASSIC,
+    glassTint: Float = 0.25f,
     onRequestPermission: () -> Unit,
     onPlayAlbum: (album: LocalAlbum, initialTrackIndex: Int) -> Unit,
     onOpenNowPlaying: () -> Unit,
@@ -65,6 +68,8 @@ fun CoverFlowScreen(
 ) {
     var flippedAlbumId by remember { mutableStateOf<Long?>(null) }
     val coroutineScope = rememberCoroutineScope()
+
+    val activeAccent = if (visualScheme == AppVisualScheme.MODERN) AppleMusicAccent else Color(0xFF007AFF)
 
     val bgColor = if (isDarkTheme) Color(0xFF000000) else Color(0xFFF2F4F7)
     val textColor = if (isDarkTheme) Color.White else Color(0xFF111111)
@@ -139,21 +144,28 @@ fun CoverFlowScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            // iPod Status Bar (Glossy Header with Centered Title)
+            // Status / Header Bar
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(44.dp)
-                    .background(Brush.verticalGradient(colors = headerGradient))
-                    .border(0.5.dp, headerBorder)
+                    .then(
+                        if (materialStyle == AppMaterialStyle.LIQUID_GLASS) {
+                            Modifier.liquidGlass(tintAmount = glassTint, isDarkTheme = isDarkTheme, materialStyle = materialStyle)
+                        } else {
+                            Modifier
+                                .background(Brush.verticalGradient(colors = headerGradient))
+                                .border(0.5.dp, headerBorder)
+                        }
+                    )
                     .padding(horizontal = 12.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Cover Flow",
+                    text = "Kover Flow",
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
-                    color = if (isDarkTheme) Color.White else Color(0xFF222222)
+                    color = if (visualScheme == AppVisualScheme.MODERN) activeAccent else (if (isDarkTheme) Color.White else Color(0xFF222222))
                 )
 
                 Row(
@@ -168,13 +180,13 @@ fun CoverFlowScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Menu",
-                            tint = if (isDarkTheme) Color.White else Color(0xFF333333),
+                            tint = if (visualScheme == AppVisualScheme.MODERN) activeAccent else (if (isDarkTheme) Color.White else Color(0xFF333333)),
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = "Menu",
-                            color = if (isDarkTheme) Color.White else Color(0xFF333333),
+                            color = if (visualScheme == AppVisualScheme.MODERN) activeAccent else (if (isDarkTheme) Color.White else Color(0xFF333333)),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -194,14 +206,14 @@ fun CoverFlowScreen(
                             Icon(
                                 imageVector = Icons.Default.PlayArrow,
                                 contentDescription = "Now Playing",
-                                tint = Color(0xFF007AFF),
+                                tint = activeAccent,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = if (language == AppLanguage.SPANISH) "Reproduciendo" else "Now Playing",
                                 fontSize = 13.sp,
-                                color = Color(0xFF007AFF),
+                                color = activeAccent,
                                 fontWeight = FontWeight.SemiBold
                             )
                         }
@@ -216,7 +228,7 @@ fun CoverFlowScreen(
                 }
             }
 
-            // Cover Flow 3D Stacking Multi-Cover Area (Wide-screen friendly stack)
+            // Kover Flow 3D Stacking Multi-Cover Area (Wide-screen friendly stack)
             BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -612,7 +624,7 @@ private fun formatTrackDuration(ms: Long): String {
     return String.format(Locale.getDefault(), "%d:%02d", minutes, seconds)
 }
 
-@Preview(name = "Cover Flow - Light", showBackground = true, widthDp = 800, heightDp = 450)
+@Preview(name = "Kover Flow - Light", showBackground = true, widthDp = 800, heightDp = 450)
 @Composable
 fun CoverFlowScreenPreviewLight() {
     IPodAutoTheme {
@@ -632,7 +644,7 @@ fun CoverFlowScreenPreviewLight() {
     }
 }
 
-@Preview(name = "Cover Flow - Dark", showBackground = true, widthDp = 800, heightDp = 450)
+@Preview(name = "Kover Flow - Dark", showBackground = true, widthDp = 800, heightDp = 450)
 @Composable
 fun CoverFlowScreenPreviewDark() {
     IPodAutoTheme {

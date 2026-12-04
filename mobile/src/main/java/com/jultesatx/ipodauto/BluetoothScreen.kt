@@ -32,6 +32,9 @@ fun BluetoothScreen(
     language: AppLanguage,
     batteryLevelPercent: Int,
     batteryDisplayMode: BatteryDisplayMode,
+    materialStyle: AppMaterialStyle = AppMaterialStyle.CLASSIC,
+    visualScheme: AppVisualScheme = AppVisualScheme.CLASSIC,
+    glassTint: Float = 0.25f,
     onBackToMenu: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -153,6 +156,9 @@ fun BluetoothScreen(
             batteryDisplayMode = batteryDisplayMode,
             positionMs = positionMs,
             durationMs = durationMs,
+            materialStyle = materialStyle,
+            visualScheme = visualScheme,
+            glassTint = glassTint,
             onPlayPause = {
                 externalController?.let { ctrl ->
                     if (isPlaying) ctrl.transportControls.pause() else ctrl.transportControls.play()
@@ -165,6 +171,8 @@ fun BluetoothScreen(
             onBackToCoverFlow = onBackToMenu,
         )
     } else {
+        val activeAccent = if (visualScheme == AppVisualScheme.MODERN) AppleMusicAccent else Color(0xFF007AFF)
+
         Surface(
             modifier = Modifier.fillMaxSize(),
             color = bgColor
@@ -175,8 +183,15 @@ fun BluetoothScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(44.dp)
-                        .background(Brush.verticalGradient(colors = headerGradient))
-                        .border(0.5.dp, headerBorder)
+                        .then(
+                            if (materialStyle == AppMaterialStyle.LIQUID_GLASS) {
+                                Modifier.liquidGlass(tintAmount = glassTint, isDarkTheme = isDarkTheme, materialStyle = materialStyle)
+                            } else {
+                                Modifier
+                                    .background(Brush.verticalGradient(colors = headerGradient))
+                                    .border(0.5.dp, headerBorder)
+                            }
+                        )
                         .padding(horizontal = 12.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -184,7 +199,7 @@ fun BluetoothScreen(
                         text = "Bluetooth Audio",
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
-                        color = if (isDarkTheme) Color.White else Color(0xFF222222)
+                        color = if (visualScheme == AppVisualScheme.MODERN) activeAccent else (if (isDarkTheme) Color.White else Color(0xFF222222))
                     )
 
                     Row(
