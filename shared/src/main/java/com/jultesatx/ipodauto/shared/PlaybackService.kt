@@ -36,7 +36,7 @@ class PlaybackService : MediaLibraryService() {
                 .setMediaId("root")
                 .setMediaMetadata(
                     MediaMetadata.Builder()
-                        .setTitle("iPodAuto")
+                        .setTitle("Kovera")
                         .setIsBrowsable(true)
                         .setIsPlayable(false)
                         .setMediaType(MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)

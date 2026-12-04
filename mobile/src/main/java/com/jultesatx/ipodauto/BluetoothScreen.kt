@@ -102,16 +102,16 @@ fun BluetoothScreen(
             text = {
                 Text(
                     text = if (language == AppLanguage.SPANISH)
-                        "iPodAuto solicita acceso a las sesiones multimedia del sistema EXCLUSIVAMENTE para:\n\n" +
+                        "Kovera solicita acceso a las sesiones multimedia del sistema EXCLUSIVAMENTE para:\n\n" +
                                 "• Mostrar en pantalla el título, artista, álbum y la carátula del audio reproducido vía Bluetooth o Spotify.\n" +
                                 "• Permitir pausar, reanudar o cambiar canciones desde los controles del reproductor.\n\n" +
                                 "GARANTÍA DE PRIVACIDAD:\n" +
                                 "• NO se leen, almacenan ni comparten mensajes personales, chats ni textos de notificaciones privadas.\n" +
                                 "• Los datos de reproducción permanecen únicamente en memoria RAM en tiempo real durante la escucha."
                     else
-                        "iPodAuto requests system media session access EXCLUSIVELY to:\n\n" +
+                        "Kovera requests system media session access EXCLUSIVELY to:\n\n" +
                                 "• Display track title, artist, album, and artwork on screen for Bluetooth / Spotify playback.\n" +
-                                "• Enable play, pause, and skip controls directly from the iPodAuto screen.\n\n" +
+                                "• Enable play, pause, and skip controls directly from the Kovera screen.\n\n" +
                                 "PRIVACY GUARANTEE:\n" +
                                 "• We DO NOT read, store, or share personal messages, chats, or notification contents.\n" +
                                 "• Playback metadata is processed in RAM strictly in real-time during playback.",
